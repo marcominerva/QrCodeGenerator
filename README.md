@@ -13,9 +13,15 @@ QR Code Generator is a lightweight ASP.NET Core application that provides both a
 - **Customizable Options**, **Rate Limiting** and **Output Caching**
 - **Download Support**: Easily download generated QR codes as PNG images
 
-## Screenshot
+## Using the web interface
 
-![QR Code Generator Interface](https://github.com/user-attachments/assets/8d6a3180-01e9-4d18-b6d6-21b24ecba44d)
+The editor and preview sit side by side in a compact desktop layout and stack on narrow screens.
+
+1. Enter a link or a line of text. Optionally adjust the pixels per module and the white border.
+2. Select **Generate QR code** to preview the result and see the PNG dimensions.
+3. Select **Download PNG** to save the image, or **Copy** to copy the API endpoint URI. The URI includes the content you entered.
+
+If you edit the content or settings, generate again to update the preview and download.
 
 ## Try It Live
 
