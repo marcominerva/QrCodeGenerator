@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Net.Mime;
 using System.Threading.RateLimiting;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.Net.Http.Headers;
 using QRCoder;
@@ -86,7 +87,7 @@ app.MapGet("/qrcode", ([AsParameters] QrCodeSettings qrCodeSettings) =>
 
     return TypedResults.File(qrCodeImage, MediaTypeNames.Image.Png);
 })
-.Produces(StatusCodes.Status200OK, contentType: MediaTypeNames.Image.Png)
+.Produces<FileContentHttpResult>(StatusCodes.Status200OK, contentType: MediaTypeNames.Image.Png)
 .CacheOutput("QrCodeGenerationCachePolicy")
 .RequireRateLimiting("QrCodeGenerationRateLimiter");
 
